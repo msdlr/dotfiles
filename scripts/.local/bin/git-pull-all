@@ -1,0 +1,21 @@
+#!/usr/bin/env sh
+
+prefix="${prefix:-$(pwd)}"
+
+if [ "$#" -eq 1 ]; then
+    prefix="$(realpath "$1")"
+elif [ "$#" -gt 1 ]; then
+    for arg in "$@"; do
+        "$0" "$arg"
+    done
+    exit
+fi
+
+for r in $(find "$prefix" -type d -name .git -mindepth 1 -type d); do
+    (
+    repo="$(dirname $r)"
+    git -C "$repo" submodule init
+    timeout 60 git -C "$repo" pull --recurse-submodules
+    ) &
+done
+wait
