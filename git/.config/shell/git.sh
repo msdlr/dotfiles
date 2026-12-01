@@ -60,7 +60,7 @@ then
     git config --global difftool.meld.cmd "/Applications/Meld.app/Contents/MacOS/Meld \$LOCAL \$REMOTE"
 fi
 
-if [ -x "$(command -v delta)" ]
+if command -v delta >/dev/null
 then
     git config --global core.pager delta
     git config --global interactive.diffFilter 'delta --color-only'

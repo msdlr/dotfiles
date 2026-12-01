@@ -6,7 +6,7 @@ then
     exit 1
 fi
 
-if [ "$(command -v epstopdf)" = "" ]
+if ! command -v epstopdf >/dev/null
 then
     echo "Command epstopdf not found"
     exit 1

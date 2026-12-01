@@ -45,7 +45,7 @@ do
 		# Step 4: Delete empty folders recursively
 		find ${dir}/ -mindepth 1 -depth -type d  -empty -exec rmdir {} \;
 		# Notify when done
-		[ "$(command -v notify-send)" ] && notify-send "${dir} cleanup" "Remove files older than ${days} days"
+		command -v notify-send >/dev/null && notify-send "${dir} cleanup" "Remove files older than ${days} days"
 		echo "Cleaned up ${dir}"
 	fi
 done

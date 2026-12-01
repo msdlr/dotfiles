@@ -20,7 +20,7 @@ TARGET=${HOME}
 
 case $# in
     "0")
-        if [ -x "$(command -v fzf)" ]
+        if command -v fzf >/dev/null
         then
             pkgs="$(find . -mindepth 1 -maxdepth 1 -type d | sed 's|./||g' | fzf -m --reverse --prompt='Select configs> ')"
             for p in $pkgs
