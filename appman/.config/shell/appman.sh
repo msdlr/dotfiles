@@ -17,5 +17,7 @@ if ! command -v appman >/dev/null; then
 
     [ -f ./AM-INSTALLER ] && chmod a+x ./AM-INSTALLER && ./AM-INSTALLER && cd .. && rm -rf $OLDPWD
     cd $PREVPWD
-    unset PREVPWD
+    unset PREVPWD   
+else
+    command -v appman >/dev/null && ! command -v am >/dev/null && alias am=appman
 fi
