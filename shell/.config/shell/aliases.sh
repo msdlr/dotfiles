@@ -47,7 +47,6 @@ fi
 [ -n "$COLUMNS" ] && alias diff='diff --color=auto --side-by-side -W $COLUMNS' || diff='diff --color=auto --side-by-side'
 [ -x "$(command -v latexdiff)" 2>/dev/null ] && alias latexdiff="latexdiff --flatten"
 [ -x $(command -v xdg-open) 2>/dev/null ] && alias open=xdg-open
-command -v appman >/dev/null && ! command -v am >/dev/null && alias am=appman
 
 # Verbose commands
 alias mkdir='mkdir -pv'
