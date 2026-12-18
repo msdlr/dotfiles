@@ -58,6 +58,10 @@ function precmd() { # Execute after every command
         PS1="%F{blue}$(cur_short_path)%f %F{yellow}%#%f "
         RPROMPT="%B%F{magenta}$(git_branch)%f%b"
     fi
+
+    if [ "$TERM_PROGRAM" = "vscode" ]; then
+        unset RPROMPT
+    fi
     
 }
 
