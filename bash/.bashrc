@@ -40,6 +40,11 @@ do
     #echo "loaded ${cfg}"
     source ${cfg}
 done
+for cfg in $(ls ${HOME}/.config/shell/*[\.sh,\.bash] 2>/dev/null)
+do
+    #echo "loaded ${cfg}"
+    source ${cfg}
+done
 
 if [[ -n $SSH_CLIENT ]]
 then
