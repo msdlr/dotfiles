@@ -36,13 +36,13 @@ fi
 
 if command -v appman >/dev/null 2>&1
 then
-    print "\033[32m> Upgrading AppMan packages...\033[0m"
+    print "Upgrading AppMan packages..."
     appman update
 fi
 
 if command -v am >/dev/null 2>&1
 then
-    print "\033[32m> Upgrading AM packages...\033[0m"
+    print "Upgrading AM packages..."
     am -u
 fi
 
