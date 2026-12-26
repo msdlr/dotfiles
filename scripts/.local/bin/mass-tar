@@ -7,9 +7,9 @@ then
 fi
 
 tzip='tar -czvf'
-if [ -f "$(command -v pigz)" 2>/dev/null ]; then
+if command -v pigz >/dev/null; then
   if [ "$(uname)" = "Darwin" ]; then
-    if [ -x "$(command -v gtar)" ]; then
+    if command -v gtar >/dev/null; then
         tzip='gtar -I pigz -cvf'
     else
       tzip='tar -czvf'

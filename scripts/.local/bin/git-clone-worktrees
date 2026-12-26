@@ -42,11 +42,11 @@ then
 fi
 
 main_branch=$(git -C "${git_dir}/.." rev-parse --abbrev-ref HEAD)
-branches=$(git -C "${CLONE_DST}/${main_branch}" ls-remote --heads origin | awk '{print $2}' | sed 's#refs/heads/##' | fzf --reverse -m --prompt="Select branch(es)> ")
+branches=$(git -C "${CLONE_DST}/${main_branch}" ls-remote --heads origin 2>/dev/null | awk '{print $2}' | sed 's#refs/heads/##' | fzf --reverse -m --prompt="Select branch(es)> ")
 
 cd ${git_dir}/..
 for branch in ${branches}
 do
     git worktree add ../"$branch" "$branch" && 
-    print "\e[32m${CLONE_DST}/${branch}/ -> origin/${branch}\e[39m"
+    printf "\e[32m${CLONE_DST}/${branch} -> origin/${branch}\e[39m\n"
 done

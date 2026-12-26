@@ -1,5 +1,8 @@
 #!/usr/bin/env sh
 
+# Mute stderr in this script
+exec 3>&2 2>/dev/null
+
 # Possible git config locations:
 # ~/.config/git/config
 # ~/.gitconfig
@@ -60,7 +63,7 @@ then
     git config --global difftool.meld.cmd "/Applications/Meld.app/Contents/MacOS/Meld \$LOCAL \$REMOTE"
 fi
 
-if [ -x "$(command -v delta)" ]
+if command -v delta >/dev/null
 then
     git config --global core.pager delta
     git config --global interactive.diffFilter 'delta --color-only'
@@ -71,3 +74,6 @@ fi
 # Prune tags on fetch
 git config --global fetch.pruneTags true
 git config --global fetch.prune true
+
+# Unmute stderr
+exec 2>&3 3>&-

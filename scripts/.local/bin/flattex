@@ -10,7 +10,7 @@ then
     exit 1
 fi
 
-if [ -z "$(command -v latexdiff)" ]
+if ! command -v latexdiff >/dev/null
 then   
     echo "latexdiff command not found!"
     exit 1

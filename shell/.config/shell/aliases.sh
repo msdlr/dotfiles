@@ -29,9 +29,9 @@ alias ivim='dir=$(fgr | fzf) && [ -n "$dir" ] && vim $dir'
 
 
 # (GNU) tar + pigz
-if [ -f "$(command -v pigz)" 2>/dev/null ]; then
+if command -v pigz >/dev/null; then
   if [ "$(uname)" = "Darwin" ]; then
-    if [ -x "$(command -v gtar)" ]; then
+    if command -v gtar >/dev/null; then
       alias tzip='gtar -I $(command -v pigz) -cvf' # Multithreaded
       alias tunzip='gtar -I $(command -v pigz) -xvf'
     fi
@@ -42,11 +42,11 @@ if [ -f "$(command -v pigz)" 2>/dev/null ]; then
 fi
 
 # Conditional aliases
-[ -f "$(command -v python)" 2>/dev/null ] || alias python='python3'
-[ -f "$(command -v nvim)" 2>/dev/null ] && alias vim='nvim -p'
+command -v python >/dev/null || alias python='python3'
+command -v nvim >/dev/null  && alias vim='nvim -p'
 [ -n "$COLUMNS" ] && alias diff='diff --color=auto --side-by-side -W $COLUMNS' || diff='diff --color=auto --side-by-side'
-[ -x "$(command -v latexdiff)" 2>/dev/null ] && alias latexdiff="latexdiff --flatten"
-[ -x $(command -v xdg-open) 2>/dev/null ] && alias open=xdg-open
+command -v latexdiff >/dev/null && alias latexdiff="latexdiff --flatten"
+command -v xdg-open >/dev/null && alias open=xdg-open
 
 # Verbose commands
 alias mkdir='mkdir -pv'
@@ -58,7 +58,7 @@ alias chmod='chmod -v'
 alias chown='chown -v'
 
 # Git
-if [ -x "$(command -v git)" ]
+if command -v git >/dev/null
 then
   alias gst='git status'
   alias ga='git add'
@@ -87,7 +87,7 @@ then
 fi
 
 # Docker
-if [ -x "$(command -v docker)" ]
+if command -v docker >/dev/null
 then
   alias dps='docker ps'
   alias dimgs='docker images'
@@ -108,11 +108,11 @@ then
 fi
 
   # Slurm
-[ -x "$(command -v scancel)" ] && alias scancel-all="scancel --user=${USER}"
-[ -x "$(command -v squeue)" ] && alias sq="squeue -u ${USER}"
-[ -x "$(command -v squeue)" ] && alias sqr="squeue | grep '\sR\s.*'"
+command -v scancel >/dev/null && alias scancel-all="scancel --user=${USER}"
+command -v squeue >/dev/null && alias sq="squeue -u ${USER}"
+command -v squeue >/dev/null && alias sqr="squeue | grep '\sR\s.*'"
 
-if [ -x "$(command -v squeue)" ]
+if command -v squeue >/dev/null
 then
   alias jm='sacct -o jobid,partition,jobname%32,user,state,elapsed,start,end,nodelist -X -S $(date -d "last month" +"%m/%d")'
   alias jw='sacct -o jobid,partition,jobname%32,user,state,elapsed,start,end,nodelist -X -S $(date -d "last week" +"%m/%d")'
@@ -123,9 +123,9 @@ fi
 # If on desktop diff with meld/kompare instead
 if [ x$DISPLAY != "x" ] 
 then
-  if [ -x "$(command -v kompare)" ]; then
+  if command -v kompare >/dev/null; then
       alias diff='kompare'
-  elif [ -x "$(command -v meld)" ]; then
+  elif command -v meld >/dev/null; then
       alias diff='meld'
   fi
 fi

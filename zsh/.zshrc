@@ -58,6 +58,10 @@ function precmd() { # Execute after every command
         PS1="%F{blue}$(cur_short_path)%f %F{yellow}%#%f "
         RPROMPT="%B%F{magenta}$(git_branch)%f%b"
     fi
+
+    if [ "$TERM_PROGRAM" = "vscode" ]; then
+        unset RPROMPT
+    fi
     
 }
 
@@ -94,6 +98,10 @@ setopt cdsilent
 setopt correct
 
 # Setup $PATH, other envvars, aliases, etc
+for cfg in $(ls ${HOME}/.config/shell/*[\.sh,\.zsh] 2>/dev/null)
+do
+    source ${cfg}
+done
 for cfg in $(ls ${HOME}/.config/shell/*[\.sh,\.zsh] 2>/dev/null)
 do
     source ${cfg}

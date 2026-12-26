@@ -6,7 +6,7 @@ then
     exit 1
 fi
 
-if [ "$(command -v inkscape)" = "" ]
+if ! command -v inkscape >/dev/null
 then
     echo "Command inkscape not found"
     exit 1

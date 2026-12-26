@@ -41,6 +41,7 @@ if [ -f "$1" ]; then
 	mkdir -p $tmpdir
 
 	$tex_command "$file" || exit 1
+	mv "$tmpdir/$name.pdf" "$dir/"
 
 	if [ ! -s "$tmpdir/$name.bbl" ]; then
     	biber --input-directory "$tmpdir" --output-directory "$tmpdir" "$name" || exit 1

@@ -11,7 +11,7 @@ do
 	if [ -f ${f} ]
 	then
 	    cd $(dirname ${f})
-        if [ "$(command -v pigz 2>/dev/null)" = ""  ]
+        if command -v pigz >/dev/null
         then
             tar -I pigz -xvf "${f}"
         else
