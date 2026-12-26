@@ -1,5 +1,8 @@
 #!/usr/bin/env sh
 
+# Mute stderr in this script
+exec 3>&2 2>/dev/null
+
 # Possible git config locations:
 # ~/.config/git/config
 # ~/.gitconfig
@@ -71,3 +74,6 @@ fi
 # Prune tags on fetch
 git config --global fetch.pruneTags true
 git config --global fetch.prune true
+
+# Unmute stderr
+exec 2>&3 3>&-
